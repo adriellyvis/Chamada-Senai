@@ -1,5 +1,5 @@
-import { iniciarEventosInstitucionaisAluno } from "../../../core/agenda-eventos-aluno.js";
 import { request } from "../../../core/api.js";
+import { listarEventosAgenda } from "../../../core/agenda-eventos-api.js";
 
 const DIAS = [
   { codigo: "MONDAY", curto: "Seg", nome: "Segunda-feira" },
@@ -32,7 +32,33 @@ export async function abrirAgendaAluno(container) {
     const dados = await request(`/aluno/agenda`);
     const agenda = normalizarAgenda(dados);
 
-    container.innerHTML = montarAgenda(agenda);
+    let eventosInstitucionais = [];
+    let erroEventosInstitucionais = null;
+
+    try {
+      const hoje = new Date();
+      const inicio = formatarDataApi(hoje);
+      const limite = new Date(hoje);
+      limite.setDate(limite.getDate() + 60);
+      const fim = formatarDataApi(limite);
+
+      eventosInstitucionais = (await listarEventosAgenda(usuario, inicio, fim))
+        .filter(evento =>
+          String(evento.visibilidade || "").toUpperCase() !== "PRIVADO" &&
+          String(evento.fim || "").slice(0, 10) >= inicio
+        )
+        .slice(0, 8);
+    } catch (erroEventos) {
+      console.warn("Eventos institucionais indisponíveis para o aluno:", erroEventos);
+      erroEventosInstitucionais = erroEventos;
+    }
+
+    container.innerHTML = montarAgenda(
+      agenda,
+      eventosInstitucionais,
+      erroEventosInstitucionais
+    );
+    vincularNavegacaoAgenda(container, agenda);
   } catch (erro) {
     console.error("Erro ao carregar agenda do aluno:", erro);
 
@@ -51,49 +77,416 @@ export async function abrirAgendaAluno(container) {
       abrirAgendaAluno(container);
     });
   }
-
-  // O calendário institucional funciona independentemente da grade de aulas.
-  await iniciarEventosInstitucionaisAluno(container, usuario);
 }
 
-function montarAgenda(agenda) {
+function montarAgenda(agenda, eventosInstitucionais = [], erroEventosInstitucionais = null) {
   const hoje = obterDiaSemanaAtual();
+  const diaInicial = obterDiaInicialAgenda(agenda, hoje);
   const totalDisciplinas = new Set(
     agenda.map(item => item.disciplinaId ?? item.disciplina)
   ).size;
   const proxima = encontrarProximaAula(agenda);
   const cargaSemanal = calcularCargaSemanal(agenda);
-  const foraDaGrade = agenda.filter(estaForaDaGradePrincipal);
 
   return `
-    <div class="agenda-page">
-      <section class="agenda-summary">
-        ${cardResumo(
-          "Carga semanal",
-          formatarCargaHoraria(cargaSemanal),
-          `${agenda.length} ${agenda.length === 1 ? "horário cadastrado" : "horários cadastrados"}`,
-          "schedule"
-        )}
+    <div class="agenda-page agenda-page--modern">
+      <header class="agenda-modern-header">
+        <div>
+          <span class="agenda-modern-header__eyebrow">MINHA ROTINA</span>
+          <h1>Agenda escolar</h1>
+          <p>${escaparHtml(formatarDataCompleta(new Date()))}</p>
+        </div>
 
-        ${cardResumo(
-          "Disciplinas",
-          totalDisciplinas,
-          "Na grade atual",
-          "menu_book"
-        )}
+        <div class="agenda-modern-header__next">
+          <span class="material-symbols-rounded" aria-hidden="true">event_upcoming</span>
+          <div>
+            <small>Próxima aula</small>
+            <strong>${proxima ? escaparHtml(`${proxima.horaInicio} • ${proxima.sigla}`) : "Sem aula prevista"}</strong>
+          </div>
+        </div>
+      </header>
 
-        ${cardResumo(
-          "Próxima aula",
-          proxima ? proxima.horaInicio : "--:--",
-          proxima ? `${proxima.sigla} • ${proxima.disciplina}` : "Nenhuma aula futura",
-          "event_upcoming"
-        )}
-      </section>
+      ${montarEventosInstitucionaisAluno(eventosInstitucionais, erroEventosInstitucionais)}
 
-      ${agenda.length ? montarGradeSemanal(agenda, hoje, foraDaGrade) : montarAgendaVazia()}
-      ${agenda.length ? montarAgendaMobile(agenda, hoje, foraDaGrade) : ""}
+      ${agenda.length ? `
+        <section class="agenda-modern-layout">
+          <article class="card agenda-day-panel">
+            <header class="agenda-day-panel__header">
+              <div>
+                <span class="agenda-section-kicker">HORÁRIOS</span>
+                <h2 id="agendaDiaTitulo">${escaparHtml(obterNomeDia(diaInicial))}</h2>
+                <p id="agendaDiaData">${escaparHtml(formatarDataDiaSemana(diaInicial))}</p>
+              </div>
+
+              <div class="agenda-day-total" id="agendaDiaTotal">
+                ${contarAulasDia(agenda, diaInicial)}
+                <span>${contarAulasDia(agenda, diaInicial) === 1 ? "aula" : "aulas"}</span>
+              </div>
+            </header>
+
+            <nav class="agenda-day-tabs" aria-label="Selecionar dia da semana">
+              ${DIAS.map(dia => `
+                <button
+                  class="agenda-day-tab ${dia.codigo === diaInicial ? "is-active" : ""}"
+                  type="button"
+                  data-agenda-day="${dia.codigo}"
+                  aria-pressed="${dia.codigo === diaInicial ? "true" : "false"}"
+                >
+                  <span>${escaparHtml(dia.curto)}</span>
+                  <strong>${escaparHtml(formatarNumeroDiaSemana(dia.codigo))}</strong>
+                </button>
+              `).join("")}
+            </nav>
+
+            <div class="agenda-timeline" id="agendaTimeline">
+              ${montarTimelineDia(agenda, diaInicial)}
+            </div>
+          </article>
+
+          <aside class="agenda-side">
+            <section class="card agenda-week-card">
+              <div class="agenda-side-heading">
+                <div>
+                  <span class="agenda-section-kicker">SEMANA</span>
+                  <h3>Visão geral</h3>
+                </div>
+                <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
+              </div>
+
+              <div class="agenda-week-days">
+                ${DIAS.map(dia => {
+                  const total = contarAulasDia(agenda, dia.codigo);
+                  return `
+                    <div class="agenda-week-day ${dia.codigo === hoje ? "is-today" : ""}">
+                      <div>
+                        <strong>${escaparHtml(dia.curto)}</strong>
+                        <span>${escaparHtml(formatarNumeroDiaSemana(dia.codigo))}</span>
+                      </div>
+                      <small>${total ? `${total} ${total === 1 ? "aula" : "aulas"}` : "Livre"}</small>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+
+            <section class="agenda-stats">
+              ${cardEstatisticaAgenda(
+                "Carga semanal",
+                formatarCargaHoraria(cargaSemanal),
+                "schedule"
+              )}
+
+              ${cardEstatisticaAgenda(
+                "Disciplinas",
+                totalDisciplinas,
+                "menu_book"
+              )}
+            </section>
+
+            <section class="card agenda-next-card">
+              <div class="agenda-next-card__icon">
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <small>PRÓXIMA AULA</small>
+                <strong>${proxima ? escaparHtml(proxima.disciplina) : "Nenhuma aula futura"}</strong>
+                <p>${proxima
+                  ? escaparHtml(`${obterNomeDia(proxima.diaSemana)} • ${proxima.horaInicio}–${proxima.horaFim}`)
+                  : "Sua semana está livre no momento."}</p>
+              </div>
+            </section>
+          </aside>
+        </section>
+      ` : montarAgendaVazia()}
     </div>
   `;
+}
+
+
+function montarEventosInstitucionaisAluno(eventos, erro = null) {
+  if (erro) {
+    return `
+      <section class="card agenda-institucional agenda-institucional--erro">
+        <div class="agenda-institucional__heading">
+          <div>
+            <span class="agenda-section-kicker">INSTITUIÇÃO</span>
+            <h2>Eventos e comunicados</h2>
+          </div>
+          <span class="material-symbols-rounded" aria-hidden="true">event_busy</span>
+        </div>
+        <p>Os horários das aulas carregaram, mas os eventos institucionais não puderam ser sincronizados.</p>
+      </section>
+    `;
+  }
+
+  return `
+    <section class="card agenda-institucional">
+      <div class="agenda-institucional__heading">
+        <div>
+          <span class="agenda-section-kicker">INSTITUIÇÃO</span>
+          <h2>Eventos e comunicados</h2>
+          <p>Publicações da gestão destinadas aos alunos.</p>
+        </div>
+        <span class="material-symbols-rounded" aria-hidden="true">campaign</span>
+      </div>
+
+      <div class="agenda-institucional__lista">
+        ${eventos.length
+          ? eventos.map(montarEventoInstitucionalAluno).join("")
+          : `
+            <div class="agenda-institucional__vazio">
+              <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
+              <span>Nenhum evento institucional publicado para os próximos dias.</span>
+            </div>
+          `}
+      </div>
+    </section>
+  `;
+}
+
+function montarEventoInstitucionalAluno(evento) {
+  const inicio = String(evento.inicio || "");
+  const fim = String(evento.fim || "");
+  const data = inicio.slice(0, 10);
+  const inicioHora = inicio.slice(11, 16);
+  const fimHora = fim.slice(11, 16);
+  const rotulo = {
+    REUNIAO: "Reunião",
+    AVALIACAO: "Avaliação",
+    PRAZO: "Prazo / entrega",
+    EVENTO: "Evento escolar",
+    PLANEJAMENTO: "Planejamento",
+    OUTROS: "Comunicado"
+  }[String(evento.tipo || "").toUpperCase()] || "Evento";
+
+  return `
+    <article class="agenda-institucional-evento">
+      <div class="agenda-institucional-evento__data">
+        <strong>${escaparHtml(data.slice(8, 10))}</strong>
+        <span>${escaparHtml(formatarMesCurto(data))}</span>
+      </div>
+
+      <div class="agenda-institucional-evento__conteudo">
+        <div class="agenda-institucional-evento__topo">
+          <span>${escaparHtml(rotulo)}</span>
+          <time>${escaparHtml(`${inicioHora}–${fimHora}`)}</time>
+        </div>
+        <h3>${escaparHtml(evento.titulo || "Evento institucional")}</h3>
+        ${evento.descricao ? `<p>${escaparHtml(evento.descricao)}</p>` : ""}
+        <div class="agenda-institucional-evento__meta">
+          ${evento.local ? `
+            <span>
+              <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
+              ${escaparHtml(evento.local)}
+            </span>
+          ` : ""}
+          <span>
+            <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+            Todos os perfis
+          </span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function formatarDataApi(data) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+function formatarMesCurto(dataIso) {
+  if (!dataIso) return "";
+  const data = new Date(`${dataIso}T12:00:00`);
+  return data.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "");
+}
+
+function vincularNavegacaoAgenda(container, agenda) {
+  const botoes = container.querySelectorAll("[data-agenda-day]");
+  const timeline = container.querySelector("#agendaTimeline");
+  const titulo = container.querySelector("#agendaDiaTitulo");
+  const data = container.querySelector("#agendaDiaData");
+  const total = container.querySelector("#agendaDiaTotal");
+
+  if (!timeline || !botoes.length) return;
+
+  botoes.forEach(botao => {
+    botao.addEventListener("click", () => {
+      const codigo = botao.dataset.agendaDay;
+      if (!codigo) return;
+
+      botoes.forEach(item => {
+        const ativo = item === botao;
+        item.classList.toggle("is-active", ativo);
+        item.setAttribute("aria-pressed", String(ativo));
+      });
+
+      timeline.innerHTML = montarTimelineDia(agenda, codigo);
+
+      if (titulo) titulo.textContent = obterNomeDia(codigo);
+      if (data) data.textContent = formatarDataDiaSemana(codigo);
+
+      if (total) {
+        const quantidade = contarAulasDia(agenda, codigo);
+        total.innerHTML = `${quantidade}<span>${quantidade === 1 ? "aula" : "aulas"}</span>`;
+      }
+    });
+  });
+}
+
+function montarTimelineDia(agenda, codigoDia) {
+  const aulas = agenda
+    .filter(aula => aula.diaSemana === codigoDia)
+    .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+
+  if (!aulas.length) {
+    return `
+      <div class="agenda-timeline-empty">
+        <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
+        <strong>Dia livre</strong>
+        <p>Não há aulas cadastradas para ${escaparHtml(obterNomeDia(codigoDia).toLowerCase())}.</p>
+      </div>
+    `;
+  }
+
+  return aulas.map((aula, indice) => `
+    <div class="agenda-timeline-row">
+      <div class="agenda-timeline-time">
+        <strong>${escaparHtml(aula.horaInicio)}</strong>
+        <span>${escaparHtml(aula.horaFim)}</span>
+      </div>
+
+      <article class="agenda-class-card agenda-class-card--tone-${(indice % 5) + 1}">
+        <div class="agenda-class-card__icon">
+          <span class="material-symbols-rounded" aria-hidden="true">${iconeDisciplina(aula.disciplina)}</span>
+        </div>
+
+        <div class="agenda-class-card__content">
+          <div class="agenda-class-card__top">
+            <div>
+              <span>${escaparHtml(aula.sigla)}</span>
+              <h3>${escaparHtml(aula.disciplina)}</h3>
+            </div>
+            <strong>${escaparHtml(aula.horaInicio)}–${escaparHtml(aula.horaFim)}</strong>
+          </div>
+
+          <div class="agenda-class-card__meta">
+            <span>
+              <span class="material-symbols-rounded" aria-hidden="true">person</span>
+              ${escaparHtml(aula.professor)}
+            </span>
+            <span>
+              <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
+              ${escaparHtml(aula.sala ? capitalizarPrimeira(aula.sala) : aula.turma)}
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  `).join("");
+}
+
+function cardEstatisticaAgenda(titulo, valor, icone) {
+  return `
+    <article class="card agenda-stat-card">
+      <span class="material-symbols-rounded" aria-hidden="true">${escaparHtml(icone)}</span>
+      <div>
+        <small>${escaparHtml(titulo)}</small>
+        <strong>${escaparHtml(valor)}</strong>
+      </div>
+    </article>
+  `;
+}
+
+function obterDiaInicialAgenda(agenda, hoje) {
+  if (DIAS.some(dia => dia.codigo === hoje) && agenda.some(aula => aula.diaSemana === hoje)) {
+    return hoje;
+  }
+
+  const indiceHoje = [
+    "SUNDAY",
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY"
+  ].indexOf(hoje);
+
+  for (let deslocamento = 1; deslocamento <= 7; deslocamento += 1) {
+    const indiceSemana = (indiceHoje + deslocamento) % 7;
+    const codigo = [
+      "SUNDAY",
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY"
+    ][indiceSemana];
+
+    if (DIAS.some(dia => dia.codigo === codigo) && agenda.some(aula => aula.diaSemana === codigo)) {
+      return codigo;
+    }
+  }
+
+  return agenda[0]?.diaSemana || "MONDAY";
+}
+
+function contarAulasDia(agenda, codigo) {
+  return agenda.filter(aula => aula.diaSemana === codigo).length;
+}
+
+function obterNomeDia(codigo) {
+  return DIAS.find(dia => dia.codigo === codigo)?.nome || "Dia";
+}
+
+function obterDataSemana(codigo) {
+  const agora = new Date();
+  const diaAtual = agora.getDay();
+  const deslocamentoSegunda = diaAtual === 0 ? -6 : 1 - diaAtual;
+  const segunda = new Date(agora);
+  segunda.setHours(12, 0, 0, 0);
+  segunda.setDate(agora.getDate() + deslocamentoSegunda);
+
+  const indice = DIAS.findIndex(dia => dia.codigo === codigo);
+  const data = new Date(segunda);
+  data.setDate(segunda.getDate() + Math.max(0, indice));
+  return data;
+}
+
+function formatarNumeroDiaSemana(codigo) {
+  return String(obterDataSemana(codigo).getDate()).padStart(2, "0");
+}
+
+function formatarDataDiaSemana(codigo) {
+  return obterDataSemana(codigo).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long"
+  });
+}
+
+function formatarDataCompleta(data) {
+  return data.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long"
+  });
+}
+
+function iconeDisciplina(nome) {
+  const valor = String(nome || "").toLowerCase();
+
+  if (valor.includes("banco") || valor.includes("dados")) return "database";
+  if (valor.includes("program") || valor.includes("web")) return "code";
+  if (valor.includes("lógica") || valor.includes("logica")) return "psychology";
+  if (valor.includes("matem")) return "calculate";
+  if (valor.includes("quím") || valor.includes("quim")) return "science";
+  if (valor.includes("física") || valor.includes("fisica")) return "functions";
+
+  return "menu_book";
 }
 
 function montarGradeSemanal(agenda, hoje, foraDaGrade) {

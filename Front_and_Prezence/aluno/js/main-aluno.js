@@ -149,6 +149,10 @@ async function navegarPara(nomePagina) {
     botao.classList.toggle("is-active", botao.dataset.page === nomePagina);
   });
 
+  const perfilSidebar = document.getElementById("btnAbrirPerfilAluno");
+  perfilSidebar?.classList.toggle("is-active", nomePagina === "perfil");
+  perfilSidebar?.setAttribute("aria-current", nomePagina === "perfil" ? "page" : "false");
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("is-active");
   });

@@ -12,10 +12,10 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "O PreZence usa a câmera para validar sua presença por biometria facial.",
+          "cameraPermission": "O PreZence usa a câmera para biometria facial e leitura de QR Codes de login.",
           "microphonePermission": "O PreZence não utiliza o microfone para a biometria facial.",
           "recordAudioAndroid": false,
-          "barcodeScannerEnabled": false
+          "barcodeScannerEnabled": true
         }
       ]
     ]

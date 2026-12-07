@@ -34,7 +34,7 @@
 }
 
 .chamada-header h2 {
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 26px;
   letter-spacing: 1px;
 }
@@ -339,7 +339,7 @@
 .aula-card h3,
 .fluxo-card h3,
 .retorno-card h3 {
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 20px;
   letter-spacing: 1px;
   margin-bottom: 18px;

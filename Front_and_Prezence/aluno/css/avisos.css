@@ -22,7 +22,7 @@
 }
 
 .avisos-header h2 {
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 26px;
   letter-spacing: 1px;
 }
@@ -169,7 +169,7 @@
 .avisos-resumo-card h3,
 .avisos-destaque-card h3,
 .avisos-contato-card h3 {
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 20px;
   letter-spacing: 1px;
   margin-bottom: 18px;

@@ -1,0 +1,18 @@
+PREZENCE - AGENDA CONECTADA À API (16/11/2026)
+
+1. Faça backup da pasta Front_and_Prezence.
+2. Instale os arquivos da atualização na pasta correta, sem apagar seu projeto.
+3. Inicie o frontend e o backend Spring Boot atuais.
+4. Faça login como Gestor e abra Agenda pelo menu.
+5. Crie um evento de teste com visibilidade PROFESSORES.
+6. Entre como Professor e confira que o evento está visível, só para leitura.
+7. Entre como Aluno e confira a grade semanal e os eventos do gestor para alunos.
+8. Depois de copiar os arquivos, pressione Ctrl+F5.
+
+Se aparecer ERRO de API, veja GUIA_AGENDA_COM_BANCO.md.
+A agenda agora não substitui falhas do backend por exemplos fictícios.
+O modo de demonstração está desabilitado por padrão.
+
+IMPORTANTE: o banco sozinho NÃO conecta o frontend ao MySQL.
+O backend atual deve conter as rotas autenticadas /agenda/eventos.
+A integração real com o banco do usuário não foi verificada neste ambiente.

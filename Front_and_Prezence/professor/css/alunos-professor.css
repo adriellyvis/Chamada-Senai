@@ -25,7 +25,7 @@
   border-bottom: 1px solid var(--line-soft);
   text-align: left;
   vertical-align: middle;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
 }
 
@@ -62,7 +62,7 @@
   place-items: center;
   background: linear-gradient(180deg, #aadff5, #7f5fd7);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 15px;
   font-weight: 800;
   flex: 0 0 42px;
@@ -70,7 +70,7 @@
 
 .aluno-info strong {
   display: block;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 800;
   color: var(--text);
@@ -80,7 +80,7 @@
 .aluno-info span {
   display: block;
   color: var(--muted);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 12px;
   font-weight: 600;
 }
@@ -97,7 +97,7 @@
 
 .freq-cell strong {
   color: var(--green);
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 15px;
   font-weight: 800;
   min-width: 48px;
@@ -128,7 +128,7 @@
   height: 38px;
   min-width: 92px;
   margin: 2px 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   font-weight: 800;
 }
@@ -241,7 +241,7 @@ body.perfil-aluno-aberto {
 .perfil-aluno-header h2 {
   margin: 0 0 5px;
   color: var(--text);
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 800;
 }
@@ -302,7 +302,7 @@ body.perfil-aluno-aberto {
   border-radius: 20px;
   background: color-mix(in srgb, var(--blue) 11%, var(--panel));
   color: var(--blue);
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 20px;
   font-weight: 800;
 }
@@ -310,7 +310,7 @@ body.perfil-aluno-aberto {
 .perfil-aluno-nome h3 {
   margin: 0 0 5px;
   color: var(--text);
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 21px;
   font-weight: 800;
 }
@@ -448,7 +448,7 @@ body.perfil-aluno-aberto {
 
 .perfil-aluno-progresso-topo strong {
   color: var(--text);
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 22px;
   font-weight: 800;
 }
@@ -920,7 +920,7 @@ body.feedback-aluno-aberto { overflow: hidden; }
   align-items: baseline;
   gap: 5px;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 
 .media-academica-cell strong {

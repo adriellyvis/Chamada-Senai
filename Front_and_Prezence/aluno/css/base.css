@@ -65,14 +65,14 @@ body {
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   background: var(--bg);
   color: var(--text-main);
 }
 
 button,
 input {
-  font-family: inherit;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 button {
@@ -103,7 +103,7 @@ button {
 }
 
 .topbar__title h1 {
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 4px;

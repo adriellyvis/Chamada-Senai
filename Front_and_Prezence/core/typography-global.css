@@ -1,0 +1,96 @@
+/* =========================================================
+   PREZENCE — TIPOGRAFIA GLOBAL
+   Fonte única para toda a aplicação web.
+   ========================================================= */
+
+:root {
+  --prezence-font: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+optgroup,
+option {
+  font-family: var(--prezence-font) !important;
+  font-variant-numeric: normal !important;
+  font-feature-settings: normal !important;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Evita títulos recortados por métricas de fontes antigas. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--prezence-font) !important;
+  line-height: 1.2 !important;
+}
+
+/* Textos corridos mantêm altura confortável. */
+p,
+label,
+small,
+li,
+th,
+td {
+  font-family: var(--prezence-font) !important;
+}
+
+/* RA, matrícula, notas, horários, datas e percentuais usam números comuns. */
+input,
+select,
+textarea,
+button,
+table,
+.agenda-summary-card strong,
+.agenda-table__time,
+.agenda-table__time strong,
+.agenda-subject__code,
+.agenda-subject__time,
+.agenda-timeline-time,
+.agenda-timeline-time strong,
+.agenda-day-total,
+.agenda-stat-card strong,
+.agenda-day-tab strong,
+.agenda-week-day span {
+  font-variant-numeric: normal !important;
+  font-feature-settings: normal !important;
+  letter-spacing: normal;
+}
+
+/* As fontes dos ícones precisam permanecer próprias para renderizar símbolos. */
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded" !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga" !important;
+  font-variant-numeric: normal !important;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined" !important;
+  font-feature-settings: "liga" !important;
+}
+
+.material-icons,
+.material-icons-outlined {
+  font-family: "Material Icons" !important;
+  font-feature-settings: "liga" !important;
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Autorizar computador — PreZence</title>
+  <link rel="icon" href="../assets/favicon-prezence.ico">
+  <link rel="stylesheet" href="autorizar.css">
+  <script src="../core/runtime-config.js"></script>
+  <link rel="stylesheet" href="../core/typography-global.css">
+</head><body>
+  <main class="approval-card">
+    <div class="logo">▦ PREZENCE</div>
+    <h1>Autorizar entrada no computador</h1>
+    <p>Confira no computador o código de 6 dígitos e digite-o aqui. Somente autorize se você iniciou o login naquele computador.</p>
+    <section id="qrDetalhes" hidden>
+      <div id="qrConta" class="conta"></div>
+      <form id="qrForm">
+        <label for="codigo">Código mostrado no computador</label>
+        <input id="codigo" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" required placeholder="000000">
+        <button id="autorizar" type="submit">Autorizar este computador</button>
+      </form>
+    </section>
+    <section id="qrLoginNecessario" hidden>
+      <h2>Entre na conta para autorizar</h2>
+      <p>A sessão do celular precisa estar aberta <strong>nesta aba do navegador</strong>. Escolha seu perfil para entrar e voltar para esta confirmação.</p>
+      <button type="button" id="usarAbaLogada" class="using-tab">Já estou logado em outra aba deste navegador</button>
+      <p class="tab-hint">A aba do PreZence precisa continuar aberta no mesmo navegador. A confirmação será feita naquela aba, sem compartilhar o token.</p>
+      <nav class="links">
+        <a id="loginAluno" href="#">Sou aluno</a>
+        <a id="loginProfessor" href="#">Sou professor</a>
+        <a id="loginGestor" href="#">Sou gestor</a>
+      </nav>
+    </section>
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite">Verificando QR Code...</p>
+    <a class="sair" href="../index.html">Voltar ao início</a>
+    <p class="aviso">Nunca autorize um QR enviado por terceiros. O código vale por 2 minutos e não contém o token da sua conta.</p>
+  </main>
+  <script src="autorizar.js"></script>
+</body></html>

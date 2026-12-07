@@ -20,7 +20,7 @@ SPRING_API_URL = os.environ.get(
 
 # Chave interna usada somente na comunicação Spring -> Python.
 # Mantida fora do JavaScript do navegador.
-BIOMETRIA_SERVICE_KEY = "lhSgA8hVcdtfxuRq123KvZ4EaZFTVLn0mJUl88xMQ5BIj8Lri39JfobWdVTXYUut"
+BIOMETRIA_SERVICE_KEY = os.environ.get("BIOMETRIA_SERVICE_KEY", "").strip()
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 24 * 1024 * 1024

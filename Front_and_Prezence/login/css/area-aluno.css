@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 body {
@@ -139,7 +139,7 @@ body {
       border-radius: 10px;
       background: #f0f0f0;
       font-size: 0.9rem;
-      font-family: 'Poppins', sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
       color: #222;
       outline: none;
       transition: background .2s, box-shadow .2s;
@@ -188,7 +188,7 @@ body {
       color: #fff;
       font-size: 1rem;
       font-weight: 700;
-      font-family: 'Poppins', sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
       border: none;
       border-radius: 10px;
       cursor: pointer;

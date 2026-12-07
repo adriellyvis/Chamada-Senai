@@ -1,5 +1,5 @@
 const API_HOST = window.location.hostname || "localhost";
-const API_URL = `http://${API_HOST}:8080`;
+const API_URL = (window.PREZENCE_API_URL || `${window.location.protocol === "https:" ? "https:" : "http:"}//${API_HOST}:8080`).replace(/\/+$/, "");
 
 const detalhesBody = document.getElementById("detalhesBody");
 const btnVoltar = document.getElementById("btnVoltar");

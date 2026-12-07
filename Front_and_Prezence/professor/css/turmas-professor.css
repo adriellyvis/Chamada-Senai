@@ -21,7 +21,7 @@
   box-shadow: var(--shadow);
   padding: 24px;
   overflow: hidden;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 /* =========================
@@ -46,7 +46,7 @@
   border-radius: 8px;
   background: var(--blue-soft);
   color: var(--blue);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -58,14 +58,14 @@
   border-radius: 8px;
   background: var(--blue-soft);
   color: var(--blue);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .turma-card-topo h2 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -75,7 +75,7 @@
 }
 
 .turma-card-topo p {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
@@ -103,7 +103,7 @@
 
 .turma-card-info span {
   display: block;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -113,7 +113,7 @@
 
 .turma-card-info strong {
   display: block;
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 15px;
   font-weight: 800;
   color: var(--text);
@@ -124,7 +124,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -145,7 +145,7 @@
   grid-column: 1 / -1;
   height: 42px;
   border-radius: 12px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 800;
 }
@@ -153,7 +153,7 @@
 .turma-card-footer .btn-secundario {
   height: 40px;
   border-radius: 12px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   font-weight: 800;
 }
@@ -170,11 +170,11 @@
   padding: 26px 20px;
   height: auto;
   min-height: 356px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 .day-card h3 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 18px;
   line-height: 1.25;
   letter-spacing: 0.06em;
@@ -186,7 +186,7 @@
 }
 
 .day-card p {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   text-align: center;
   color: var(--muted);
@@ -240,7 +240,7 @@
 
 .day-time span {
   display: block;
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   font-weight: 800;
 }
@@ -251,7 +251,7 @@
 
 .day-info strong {
   display: block;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 800;
   color: var(--text);
@@ -263,7 +263,7 @@
 .day-info small {
   display: block;
   color: var(--muted);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 12px;
   max-width: 150px;
   white-space: nowrap;
@@ -449,7 +449,7 @@ body.relatorio-turma-aberto {
 
 .relatorio-turma-header h2 {
   margin-top: 7px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 30px;
   font-weight: 500;
   line-height: 1;
@@ -599,7 +599,7 @@ body.relatorio-turma-aberto {
 }
 
 .relatorio-turma-historico-topo h3 {
-  font-family: "Syne", Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 20px;
 }
 

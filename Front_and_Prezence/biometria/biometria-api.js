@@ -1,5 +1,9 @@
 const BIOMETRIA_HOST = window.location.hostname || "localhost";
-const BIOMETRIA_PYTHON_URL = `http://${BIOMETRIA_HOST}:5000`;
+// Permite separar o site e o serviço Python sem alterar as telas.
+// Em desenvolvimento local, continua usando o mesmo host na porta 5000.
+const BIOMETRIA_PYTHON_URL = (
+  window.PREZENCE_BIOMETRIA_URL || `http://${BIOMETRIA_HOST}:5000`
+).replace(/\/+$/, "");
 let biometriaIndisponivel = false;
 
 function avisarBiometriaIndisponivel() {
