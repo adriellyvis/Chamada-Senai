@@ -1,4 +1,5 @@
 import { request } from "../../../core/api.js";
+import { montarCardEntrarNoCelular, configurarEntrarNoCelular } from "../../../core/qr-login-mobile.js";
 
 import {
   obterUsuarioPerfil,
@@ -54,6 +55,7 @@ export async function abrirPerfilProfessor() {
           })}
         </section>
 
+        ${montarCardEntrarNoCelular()}
         ${montarCardVinculosProfessor(usuario.vinculos)}
       </div>
     </section>
@@ -67,6 +69,7 @@ export async function abrirPerfilProfessor() {
   });
 
   configurarAcoesPerfilProfessor();
+  configurarEntrarNoCelular();
 
   if (window.lucide) {
     window.lucide.createIcons();

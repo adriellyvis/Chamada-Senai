@@ -150,8 +150,14 @@ export async function iniciarCameraBiometria(videoElement) {
     throw new Error("Elemento de vídeo não encontrado.");
   }
 
+  if (!window.isSecureContext) {
+    throw new Error(
+      "O acesso à câmera exige uma conexão segura. Abra o PreZence em http://localhost:5501 ou utilize HTTPS."
+    );
+  }
+
   if (!navigator.mediaDevices?.getUserMedia) {
-    throw new Error("Este navegador não suporta acesso à câmera.");
+    throw new Error("Este navegador não suporta acesso à câmera. Utilize Chrome ou Edge atualizado.");
   }
 
   // Se a webcam já está aberta, apenas religamos o mesmo stream ao vídeo.

@@ -10,6 +10,9 @@ target/
 
 # VS Code local settings
 .vscode/
+!/Front_and_Prezence/.vscode/
+/Front_and_Prezence/.vscode/*
+!/Front_and_Prezence/.vscode/settings.json
 
 # Local configuration and secrets
 .env
@@ -28,6 +31,7 @@ build/
 __pycache__/
 *.pyc
 .venv/
+.venv-*/
 venv/
 
 # Biometric images and local indexes must not go to GitHub

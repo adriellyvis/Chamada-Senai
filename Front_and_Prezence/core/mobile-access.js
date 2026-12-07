@@ -1,241 +1,206 @@
 (function () {
-    "use strict";
+  'use strict';
 
-    const trigger = document.getElementById("mobileAccessTrigger");
-    const modal = document.getElementById("mobileAccessModal");
-    const input = document.getElementById("mobileAccessUrl");
-    const updateButton = document.getElementById("mobileQrUpdate");
-    const copyButton = document.getElementById("mobileCopyLink");
-    const canvas = document.getElementById("mobileQrCanvas");
-    const placeholder = document.getElementById("mobileQrPlaceholder");
-    const status = document.getElementById("mobileUrlStatus");
-    const secureBadge = document.getElementById("mobileSecureBadge");
+  const $ = (id) => document.getElementById(id);
+  const trigger = $('mobileAccessTrigger');
+  const modal = $('mobileAccessModal');
+  const status = $('mobileUrlStatus');
+  const canvas = $('mobileQrCanvas');
+  const badge = $('mobileSecureBadge');
+  const placeholder = $('mobileQrPlaceholder');
+  const currentUrl = $('mobileCurrentUrl');
+  const detectAgain = $('mobileDetectAgain');
+  const copyButton = $('mobileCopyLink');
 
-    if (!trigger || !modal || !input || !canvas || !window.PrezenceQRCode) {
-        return;
+  if (!trigger || !modal || !canvas || !window.PrezenceQRCode) return;
+
+  let endereco = '';
+  let ultimoFoco = null;
+
+  const localhost = (host) => /^(?:localhost|127(?:\.|$)|\[?::1\]?|0\.0\.0\.0)$/i.test(host) || /^127\./.test(host);
+
+  function desenharQr(texto) {
+    const q = new window.PrezenceQRCode.QRCode(0, window.PrezenceQRCode.ErrorCorrectLevel.M);
+    q.addData(texto);
+    q.make();
+
+    const margem = 4;
+    const n = q.getModuleCount();
+    const celula = Math.max(2, Math.floor(235 / (n + 8)));
+    const tamanho = (n + margem * 2) * celula;
+    const escala = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = tamanho * escala;
+    canvas.height = tamanho * escala;
+    canvas.style.width = `${tamanho}px`;
+    canvas.style.height = `${tamanho}px`;
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, tamanho, tamanho);
+    ctx.fillStyle = '#12152b';
+
+    for (let y = 0; y < n; y += 1) {
+      for (let x = 0; x < n; x += 1) {
+        if (q.isDark(y, x)) {
+          ctx.fillRect((x + margem) * celula, (y + margem) * celula, celula, celula);
+        }
+      }
+    }
+  }
+
+  function mostrar(url) {
+    endereco = url || '';
+    const valido = Boolean(url);
+
+    canvas.hidden = !valido;
+    if (placeholder) placeholder.hidden = valido;
+    if (currentUrl) currentUrl.textContent = url || 'Não foi possível detectar o endereço da rede.';
+
+    if (status) status.className = 'mobile-url-status';
+    if (badge) badge.classList.remove('is-secure', 'is-warning');
+
+    if (!valido) {
+      if (status) {
+        status.textContent = 'Inicie o PreZence pelo servidor de rede e tente detectar novamente.';
+        status.classList.add('is-warning');
+      }
+      if (badge) badge.classList.add('is-warning');
+      return;
     }
 
-    const STORAGE_KEY = "prezence.mobile-access-url";
-    let ultimoFoco = null;
-
-    function urlAtual() {
-        const atual = new URL(window.location.href);
-        atual.hash = "";
-        atual.search = "";
-        return atual.toString();
+    try {
+      desenharQr(url);
+    } catch (_) {
+      canvas.hidden = true;
+      if (placeholder) placeholder.hidden = false;
+      if (status) status.textContent = 'Falha ao gerar o QR Code.';
+      return;
     }
 
-    function hostLocal(hostname) {
-        const host = String(hostname || "").toLowerCase();
-        return host === "localhost"
-            || host === "::1"
-            || host === "[::1]"
-            || host === "0.0.0.0"
-            || host.startsWith("127.");
+    const parsed = new URL(url);
+    const inseguro = parsed.protocol !== 'https:';
+    const local = localhost(parsed.hostname);
+
+    if (status) {
+      status.textContent = local
+        ? 'Este endereço funciona apenas neste computador.'
+        : inseguro
+          ? 'Link da rede pronto. Câmera/biometria no navegador podem exigir HTTPS.'
+          : 'Endereço pronto para acesso pelo celular.';
+      status.classList.add((inseguro || local) ? 'is-warning' : 'is-success');
     }
 
-    function analisarEndereco(valor) {
-        const texto = String(valor || "").trim();
+    if (badge) badge.classList.add((inseguro || local) ? 'is-warning' : 'is-secure');
+  }
 
-        if (!texto) {
-            return { valido: false, mensagem: "Informe o endereço que o celular usará para abrir o Prezence." };
+  async function detectar() {
+    let link = null;
+    let origem = '';
+    const configuracao = window.PrezenceNetwork;
+
+    if (configuracao && configuracao.automatico && configuracao.fonte === 'servidor_python') {
+      try {
+        const resposta = await fetch('/__prezence/network.json', { cache: 'no-store' });
+        if (resposta.ok) {
+          const dados = await resposta.json();
+          const url = new URL(dados.url);
+          if (['http:', 'https:'].includes(url.protocol) && !localhost(url.hostname) && !url.username && !url.password) {
+            url.search = '';
+            url.hash = '';
+            link = url.toString();
+            origem = 'servidor';
+          }
         }
-
-        let url;
-        try {
-            url = new URL(texto);
-        } catch (_) {
-            return { valido: false, mensagem: "Informe uma URL completa, por exemplo: https://192.168.0.15:5501/index.html" };
-        }
-
-        if (!/^https?:$/.test(url.protocol)) {
-            return { valido: false, mensagem: "Use um endereço iniciado por http:// ou https://." };
-        }
-
-        if (hostLocal(url.hostname)) {
-            return {
-                valido: false,
-                loopback: true,
-                url,
-                mensagem: "127.0.0.1/localhost só funciona neste computador. Troque pelo IP do notebook na rede."
-            };
-        }
-
-        return {
-            valido: true,
-            url,
-            seguro: url.protocol === "https:",
-            mensagem: url.protocol === "https:"
-                ? "Endereço pronto para acesso mobile e adequado ao uso da câmera."
-                : "O link pode abrir no celular, mas o Face Scan pode ser bloqueado sem HTTPS."
-        };
+      } catch (_) {
+        // Usa a configuração inicial como fallback.
+      }
     }
 
-    function desenharQr(texto) {
-        const { QRCode, ErrorCorrectLevel } = window.PrezenceQRCode;
-        const qr = new QRCode(0, ErrorCorrectLevel.M);
-        qr.addData(texto);
-        qr.make();
-
-        const modulos = qr.getModuleCount();
-        const margem = 4;
-        const alvo = 232;
-        const celula = Math.max(1, Math.floor(alvo / (modulos + margem * 2)));
-        const tamanho = celula * (modulos + margem * 2);
-        const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
-
-        canvas.width = tamanho * dpr;
-        canvas.height = tamanho * dpr;
-        canvas.style.width = tamanho + "px";
-        canvas.style.height = tamanho + "px";
-
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.imageSmoothingEnabled = false;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, tamanho, tamanho);
-        ctx.fillStyle = "#12152b";
-
-        for (let linha = 0; linha < modulos; linha += 1) {
-            for (let coluna = 0; coluna < modulos; coluna += 1) {
-                if (qr.isDark(linha, coluna)) {
-                    ctx.fillRect(
-                        (coluna + margem) * celula,
-                        (linha + margem) * celula,
-                        celula,
-                        celula
-                    );
-                }
-            }
+    if (!link && configuracao && configuracao.automatico && configuracao.url) {
+      try {
+        const url = new URL(configuracao.url);
+        if (['http:', 'https:'].includes(url.protocol) && !localhost(url.hostname) && !url.username && !url.password) {
+          url.search = '';
+          url.hash = '';
+          link = url.toString();
+          origem = configuracao.fonte === 'servidor_python' ? 'servidor' : 'configuracao';
         }
+      } catch (_) {
+        // Configuração inválida; tenta a URL atual.
+      }
     }
 
-    function atualizarQr({ salvar = true } = {}) {
-        const analise = analisarEndereco(input.value);
-
-        status.className = "mobile-url-status";
-        secureBadge.classList.remove("is-secure", "is-warning");
-
-        if (!analise.valido) {
-            canvas.hidden = true;
-            placeholder.hidden = false;
-            status.textContent = analise.mensagem;
-            status.classList.add("is-error");
-            secureBadge.classList.add("is-warning");
-            return false;
-        }
-
-        try {
-            desenharQr(analise.url.toString());
-        } catch (erro) {
-            canvas.hidden = true;
-            placeholder.hidden = false;
-            status.textContent = "Não foi possível gerar o QR Code para esse endereço.";
-            status.classList.add("is-error");
-            return false;
-        }
-
-        canvas.hidden = false;
-        placeholder.hidden = true;
-        status.textContent = analise.mensagem;
-        status.classList.add(analise.seguro ? "is-success" : "is-warning");
-        secureBadge.classList.add(analise.seguro ? "is-secure" : "is-warning");
-
-        if (salvar) {
-            try {
-                localStorage.setItem(STORAGE_KEY, analise.url.toString());
-            } catch (_) {
-                // O QR continua funcionando mesmo quando o armazenamento local está bloqueado.
-            }
-        }
-
-        return true;
+    if (!link && !localhost(window.location.hostname) && ['http:', 'https:'].includes(window.location.protocol)) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      link = url.toString();
+      origem = 'aba';
     }
 
-    function enderecoInicial() {
-        try {
-            const salvo = localStorage.getItem(STORAGE_KEY);
-            if (salvo) return salvo;
-        } catch (_) {
-            // Ignora e usa o endereço atual.
-        }
-        return urlAtual();
+    if (modal.hidden) return;
+    mostrar(link);
+
+    if (origem === 'aba' && status) {
+      status.textContent = 'Endereço atual usado para o QR Code. Para detecção automática do Wi-Fi, use o inicializador de rede.';
+      status.className = 'mobile-url-status is-warning';
+      if (badge) {
+        badge.classList.remove('is-secure');
+        badge.classList.add('is-warning');
+      }
     }
+  }
 
-    function abrirModal() {
-        ultimoFoco = document.activeElement;
-        input.value = enderecoInicial();
-        modal.hidden = false;
-        document.body.classList.add("mobile-modal-open");
-        atualizarQr({ salvar: false });
-        requestAnimationFrame(() => input.focus());
-    }
+  async function abrir() {
+    ultimoFoco = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('mobile-modal-open');
+    await detectar();
+  }
 
-    function fecharModal() {
-        modal.hidden = true;
-        document.body.classList.remove("mobile-modal-open");
-        if (ultimoFoco && typeof ultimoFoco.focus === "function") {
-            ultimoFoco.focus();
-        }
-    }
+  function fechar() {
+    modal.hidden = true;
+    document.body.classList.remove('mobile-modal-open');
+    ultimoFoco?.focus?.();
+  }
 
-    async function copiarLink() {
-        const analise = analisarEndereco(input.value);
-        if (!analise.valido) {
-            atualizarQr({ salvar: false });
-            input.focus();
-            return;
-        }
+  trigger.addEventListener('click', abrir);
 
-        const texto = analise.url.toString();
-        let copiado = false;
-
-        try {
-            await navigator.clipboard.writeText(texto);
-            copiado = true;
-        } catch (_) {
-            const auxiliar = document.createElement("textarea");
-            auxiliar.value = texto;
-            auxiliar.setAttribute("readonly", "");
-            auxiliar.style.position = "fixed";
-            auxiliar.style.opacity = "0";
-            document.body.appendChild(auxiliar);
-            auxiliar.select();
-            copiado = document.execCommand("copy");
-            auxiliar.remove();
-        }
-
-        if (copiado) {
-            const textoOriginal = copyButton.querySelector("span").textContent;
-            copyButton.classList.add("is-copied");
-            copyButton.querySelector("span").textContent = "Link copiado";
-            window.setTimeout(() => {
-                copyButton.classList.remove("is-copied");
-                copyButton.querySelector("span").textContent = textoOriginal;
-            }, 1600);
-        }
-    }
-
-    trigger.addEventListener("click", abrirModal);
-    updateButton.addEventListener("click", () => atualizarQr());
-    copyButton.addEventListener("click", copiarLink);
-
-    input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            atualizarQr();
-        }
+  if (detectAgain) {
+    detectAgain.addEventListener('click', async () => {
+      detectAgain.disabled = true;
+      try {
+        await detectar();
+      } finally {
+        detectAgain.disabled = false;
+      }
     });
+  }
 
-    modal.addEventListener("click", (event) => {
-        if (event.target.closest("[data-mobile-close]")) {
-            fecharModal();
+  if (copyButton) {
+    copyButton.addEventListener('click', async () => {
+      if (!endereco) return;
+      try {
+        await navigator.clipboard.writeText(endereco);
+        const legenda = copyButton.querySelector('span');
+        if (legenda) {
+          legenda.textContent = 'Link copiado';
+          window.setTimeout(() => { legenda.textContent = 'Copiar link de acesso'; }, 1800);
         }
+      } catch (_) {
+        if (status) status.textContent = `Copie o endereço acima: ${endereco}`;
+      }
     });
+  }
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !modal.hidden) {
-            fecharModal();
-        }
-    });
+  modal.addEventListener('click', (event) => {
+    if (event.target.closest('[data-mobile-close]')) fechar();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) fechar();
+  });
 })();

@@ -568,10 +568,32 @@ FROM recuperacoes_senha
 ORDER BY id DESC
 LIMIT 5;	
 
+CREATE TABLE IF NOT EXISTS agenda_eventos (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(120) NOT NULL,
+    descricao VARCHAR(1500) NOT NULL DEFAULT '',
+    tipo VARCHAR(20) NOT NULL,
+    inicio DATETIME NOT NULL,
+    fim DATETIME NOT NULL,
+    local_evento VARCHAR(120) NOT NULL DEFAULT '',
+    visibilidade VARCHAR(20) NOT NULL,
+    criador_id BIGINT NOT NULL,
+    criador_perfil VARCHAR(20) NOT NULL,
+    criador_nome VARCHAR(120) NOT NULL DEFAULT '',
+    criado_em DATETIME NOT NULL,
+    atualizado_em DATETIME NOT NULL,
+    INDEX idx_agenda_intervalo (inicio, fim),
+    INDEX idx_agenda_autor (criador_id, criador_perfil)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- FK opcional SOMENTE após confirmar nome/tipo da chave primária da tabela de usuários.
+SHOW TABLES LIKE 'agenda_eventos';
+DESCRIBE agenda_eventos;
+
 USE prezence;
 
 ALTER TABLE avisos
 MODIFY COLUMN nota FLOAT(53) NULL;
+
 
 -- =========================================================
 -- EyeCount - INSERTS de demonstração
@@ -579,9 +601,8 @@ MODIFY COLUMN nota FLOAT(53) NULL;
 --
 -- IMPORTANTE:
 -- 1) Execute este arquivo em um banco EyeCount vazio, após os CREATEs.
--- 2) Todos os usuários abaixo usam a senha: 123456
--- 3) A senha já está armazenada com BCrypt.
--- 4) Biometria/amostras faciais NÃO são semeadas com dados falsos.
+-- 2) A senha já está armazenada com BCrypt.
+-- 3) Biometria/amostras faciais NÃO são semeadas com dados falsos.
 --    Cadastre os rostos normalmente pelo sistema.
 -- =========================================================
 
@@ -595,7 +616,6 @@ INSERT INTO perfis (id, nome) VALUES
 
 -- =========================================================
 -- USUÁRIOS
--- Senha de todos: 123456
 -- =========================================================
 INSERT INTO usuarios (id, nome, email, senha, perfil_id, ativo) VALUES
 (1,  'Ana Souza',       'ana.gestora@eyecount.com',         '$2y$10$Gb5qJNCexwlvocxFoAGA1.fCiLhpDT2Ern27JQo5IXmXu8D219FyW', 3, TRUE),
@@ -631,13 +651,15 @@ VALUES
 -- Observação importante:
 -- Diego Alves mantém usuario_id = 9 e aluno.id = 4.
 -- =========================================================
-INSERT INTO alunos (id, usuario_id, turma_id, matricula, data_nascimento) VALUES
-(1,  6, 1, '2026001', '2008-03-12'),
-(2,  7, 1, '2026002', '2007-11-08'),
-(3,  8, 1, '2026003', '2008-06-21'),
-(4,  9, 1, '2026004', '2007-09-17'),
-(5, 10, 2, '2026005', '2008-02-04'),
-(6, 11, 2, '2026006', '2007-12-15');
+INSERT INTO alunos
+(id, usuario_id, turma_id, matricula, digito_ra, uf, data_nascimento)
+VALUES
+(1,  6, 1, '2026001', '01', 'SP', '2008-03-12'),
+(2,  7, 1, '2026002', '02', 'SP', '2007-11-08'),
+(3,  8, 1, '2026003', '03', 'SP', '2008-06-21'),
+(4,  9, 1, '2026004', '04', 'SP', '2007-09-17'),
+(5, 10, 2, '2026005', '05', 'SP', '2008-02-04'),
+(6, 11, 2, '2026006', '06', 'SP', '2007-12-15');
 
 -- =========================================================
 -- PROFESSORES

@@ -5,7 +5,7 @@
 }
 
 html {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 body {
@@ -13,7 +13,7 @@ body {
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 :root {
@@ -100,7 +100,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 .layout-shell {
@@ -341,7 +341,7 @@ h6 {
   gap: 10px;
   padding: 0 12px;
   cursor: pointer;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -583,7 +583,7 @@ h6 {
 }
 
 .stat-number {
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 30px;
   line-height: 0.95;
   font-weight: 800;
@@ -592,7 +592,7 @@ h6 {
 }
 
 .stat-caption {
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 13px;
   line-height: 1.15;
   font-weight: 800;

@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Frontend = Join-Path $Root "Front_Inicial"
+$Frontend = Join-Path $Root "Front_and_Prezence"
 Set-Location $Frontend
-py -m http.server 5500 --bind 0.0.0.0
+py server_rede.py

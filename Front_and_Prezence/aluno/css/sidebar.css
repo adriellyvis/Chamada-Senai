@@ -237,3 +237,166 @@
     font-size: 20px;
   }
 }
+
+
+/* =========================================================
+   Ajustes de consistência visual — sidebar do aluno
+   Mantém ícones, textos e rodapé corretamente alinhados.
+   ========================================================= */
+
+.sidebar {
+  box-sizing: border-box;
+}
+
+.sidebar__top {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar__top::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.sidebar__profile {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+
+.sidebar__profile.is-active {
+  border-color: rgba(79, 124, 255, 0.42);
+  background: var(--sidebar-active);
+  box-shadow: 0 8px 22px rgba(79, 124, 255, 0.10);
+}
+
+.sidebar__profile.is-active .sidebar__profile-text strong {
+  color: var(--primary-strong);
+}
+
+.sidebar__nav {
+  margin-top: clamp(30px, 6vh, 64px);
+  gap: clamp(16px, 2.8vh, 30px);
+  padding-bottom: 18px;
+}
+
+.sidebar__item {
+  width: 100%;
+  box-sizing: border-box;
+  gap: 16px;
+  padding: 0 20px;
+  line-height: 1.15;
+}
+
+.sidebar__item > span:last-child {
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.sidebar__icon {
+  width: 30px !important;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid !important;
+  place-items: center;
+  line-height: 1 !important;
+  font-size: 26px !important;
+}
+
+.sidebar__footer {
+  flex: 0 0 86px;
+  height: 86px;
+  min-height: 86px;
+  box-sizing: border-box;
+  padding: 0 26px;
+  background: var(--sidebar-bg);
+  z-index: 4;
+}
+
+.sidebar__round-btn,
+.sidebar__theme-switch {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  min-height: 40px;
+  display: grid !important;
+  place-items: center;
+  box-sizing: border-box;
+}
+
+.sidebar__round-btn .material-symbols-rounded,
+.sidebar__theme-switch .material-symbols-rounded {
+  line-height: 1;
+  font-size: 22px;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .sidebar__nav {
+    margin-top: 26px;
+    gap: 14px;
+  }
+
+  .sidebar__item {
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .sidebar__footer {
+    flex-basis: 74px;
+    height: 74px;
+    min-height: 74px;
+  }
+}
+
+
+/* =========================================================
+   MENU HAMBÚRGUER — rodapé da sidebar
+   Maior contraste e área de clique para melhor acessibilidade.
+   ========================================================= */
+
+#btnMenuPerfil.sidebar__round-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid !important;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 9%, var(--sidebar-bg));
+  color: var(--primary-strong);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.10);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+#btnMenuPerfil.sidebar__round-btn .material-symbols-rounded {
+  font-size: 28px !important;
+  line-height: 1 !important;
+  color: currentColor;
+}
+
+#btnMenuPerfil.sidebar__round-btn:hover,
+#btnMenuPerfil.sidebar__round-btn:focus-visible {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 7px 18px rgba(79, 70, 229, 0.22);
+  transform: translateY(-1px);
+}
+
+#btnMenuPerfil.sidebar__round-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  outline-offset: 3px;
+}
+
+#btnMenuPerfil.sidebar__round-btn:active {
+  transform: translateY(0);
+}

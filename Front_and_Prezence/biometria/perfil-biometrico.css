@@ -59,7 +59,7 @@
 }
 
 .perfil-hero h2 {
-  font-family: "Syne", Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: clamp(26px, 4vw, 42px);
   line-height: 1;
   letter-spacing: 0.02em;
@@ -865,5 +865,35 @@ body.dark .gestor-bio-modal__badge,
 
   .modal.modal-biometria-gestor .perfil-bio-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   Consistência do perfil
+   Evita cards esticados e elimina áreas vazias artificiais.
+   ========================================================= */
+
+.perfil-grid {
+  align-items: start;
+}
+
+.perfil-stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-self: start;
+}
+
+.perfil-stack > .perfil-card,
+.perfil-stack > .prezence-qr-mobile-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1050px) {
+  .perfil-stack {
+    gap: 18px;
   }
 }

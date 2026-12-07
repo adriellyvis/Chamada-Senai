@@ -1,4 +1,5 @@
 import { request } from "../../../core/api.js";
+import { montarCardEntrarNoCelular, configurarEntrarNoCelular } from "../../../core/qr-login-mobile.js";
 
 import {
   obterUsuarioPerfil,
@@ -23,15 +24,19 @@ export async function abrirPerfilAluno(container) {
       })}
 
       <section class="perfil-grid">
-        ${montarCardDadosPerfil({
-          usuario,
-          perfil: "aluno",
-          camposExtras: [
-            { rotulo: "Matrícula", valor: obterMatricula(usuario) },
-            { rotulo: "Turma", valor: obterTurma(usuario) },
-            { rotulo: "Frequência", valor: obterFrequencia(usuario) }
-          ]
-        })}
+        <div class="perfil-stack">
+          ${montarCardDadosPerfil({
+            usuario,
+            perfil: "aluno",
+            camposExtras: [
+              { rotulo: "Matrícula", valor: obterMatricula(usuario) },
+              { rotulo: "Turma", valor: obterTurma(usuario) },
+              { rotulo: "Frequência", valor: obterFrequencia(usuario) }
+            ]
+          })}
+
+          ${montarCardEntrarNoCelular()}
+        </div>
 
         ${montarCardBiometriaPerfil({
           titulo: "Minha face cadastrada",
@@ -47,6 +52,8 @@ export async function abrirPerfilAluno(container) {
     pessoaId,
     pessoaNome: usuario.nome || "Aluno"
   });
+
+  configurarEntrarNoCelular();
 }
 
 async function carregarDadosPerfilAluno(usuarioLogin) {

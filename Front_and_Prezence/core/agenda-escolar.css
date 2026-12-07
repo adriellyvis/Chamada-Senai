@@ -1,5 +1,5 @@
 /* Agenda escolar compartilhada por gestor e professor. Classes isoladas do restante do portal. */
-.agenda-escolar { --ae-text: var(--text, #152238); --ae-muted: var(--muted, #68778a); --ae-panel: var(--panel, #fff); --ae-line: var(--line, #e2e7f0); --ae-fundo: var(--bg, #f5f7fb); --ae-primario: #6554e8; color:var(--ae-text); padding:28px clamp(16px,3.5vw,46px) 54px; max-width:1500px; margin:auto; font-family:Arial,sans-serif; }
+.agenda-escolar { --ae-text: var(--text, #152238); --ae-muted: var(--muted, #68778a); --ae-panel: var(--panel, #fff); --ae-line: var(--line, #e2e7f0); --ae-fundo: var(--bg, #f5f7fb); --ae-primario: #6554e8; color:var(--ae-text); padding:28px clamp(16px,3.5vw,46px) 54px; max-width:1500px; margin:auto; font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif; }
 .agenda-escolar *,.ae-modal * { box-sizing:border-box; }
 .agenda-escolar button,.ae-modal button { cursor:pointer; font:inherit; }
 .ae-cabecalho { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px; }

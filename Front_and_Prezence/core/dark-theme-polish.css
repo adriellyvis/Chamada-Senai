@@ -266,3 +266,327 @@ body.dark :is(button, a, input, select, textarea):focus-visible {
   outline: 2px solid #a78bfa;
   outline-offset: 2px;
 }
+
+
+/* =========================================================
+   PREZENCE — AGENDA COMPARTILHADA NO MODO ESCURO
+   Professor + Gestor
+   Mantém a paleta original; elimina apenas fallbacks claros.
+========================================================= */
+
+/* A agenda-escolar usa variáveis próprias. No gestor, as variáveis
+   --panel/--text/--line não existiam e o CSS caía em #fff. */
+html[data-theme="dark"] .agenda-escolar,
+[data-theme="dark"] .agenda-escolar,
+body.dark .agenda-escolar {
+  --ae-text: #f8f7ff;
+  --ae-muted: #b8aecb;
+  --ae-panel: #18102c;
+  --ae-line: #2c1d4d;
+  --ae-fundo: #140d27;
+  --ae-primario: #7b3ff2;
+
+  color: var(--ae-text);
+}
+
+/* Cards principais, calendário e lateral */
+html[data-theme="dark"] .ae-indicadores article,
+html[data-theme="dark"] .ae-calendario,
+html[data-theme="dark"] .ae-lateral,
+[data-theme="dark"] .ae-indicadores article,
+[data-theme="dark"] .ae-calendario,
+[data-theme="dark"] .ae-lateral,
+body.dark .ae-indicadores article,
+body.dark .ae-calendario,
+body.dark .ae-lateral {
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+
+/* Calendário */
+html[data-theme="dark"] .ae-celula,
+[data-theme="dark"] .ae-celula,
+body.dark .ae-celula {
+  background: #140d27;
+  color: #f8f7ff;
+  border-color: transparent;
+}
+
+html[data-theme="dark"] .ae-celula:hover,
+[data-theme="dark"] .ae-celula:hover,
+body.dark .ae-celula:hover {
+  background: #211447;
+  color: #ffffff;
+  border-color: rgba(167, 139, 250, .42);
+}
+
+html[data-theme="dark"] .ae-celula-hoje,
+[data-theme="dark"] .ae-celula-hoje,
+body.dark .ae-celula-hoje {
+  border-color: #9b7cff;
+}
+
+html[data-theme="dark"] .ae-celula-selecionada,
+html[data-theme="dark"] .ae-celula-selecionada:hover,
+[data-theme="dark"] .ae-celula-selecionada,
+[data-theme="dark"] .ae-celula-selecionada:hover,
+body.dark .ae-celula-selecionada,
+body.dark .ae-celula-selecionada:hover {
+  background: #6554e8;
+  border-color: #6554e8;
+  color: #fff;
+}
+
+/* Botões e navegação de mês */
+html[data-theme="dark"] .ae-troca-mes > button,
+html[data-theme="dark"] .ae-btn-secundario,
+[data-theme="dark"] .ae-troca-mes > button,
+[data-theme="dark"] .ae-btn-secundario,
+body.dark .ae-troca-mes > button,
+body.dark .ae-btn-secundario {
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-troca-mes > button:hover,
+html[data-theme="dark"] .ae-btn-secundario:hover,
+[data-theme="dark"] .ae-troca-mes > button:hover,
+[data-theme="dark"] .ae-btn-secundario:hover,
+body.dark .ae-troca-mes > button:hover,
+body.dark .ae-btn-secundario:hover {
+  background: #211447;
+  border-color: rgba(167,139,250,.42);
+}
+
+/* Filtros */
+html[data-theme="dark"] .ae-filtros input,
+html[data-theme="dark"] .ae-filtros select,
+[data-theme="dark"] .ae-filtros input,
+[data-theme="dark"] .ae-filtros select,
+body.dark .ae-filtros input,
+body.dark .ae-filtros select {
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-filtros input::placeholder,
+[data-theme="dark"] .ae-filtros input::placeholder,
+body.dark .ae-filtros input::placeholder {
+  color: #8d82a5;
+}
+
+/* Eventos e cartões laterais */
+html[data-theme="dark"] .ae-evento,
+[data-theme="dark"] .ae-evento,
+body.dark .ae-evento {
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+  border-left-color: #4b8cef;
+}
+
+html[data-theme="dark"] .ae-evento-privado,
+[data-theme="dark"] .ae-evento-privado,
+body.dark .ae-evento-privado {
+  border-left-color: #f8ab54;
+}
+
+html[data-theme="dark"] .ae-tag,
+[data-theme="dark"] .ae-tag,
+body.dark .ae-tag {
+  background: #2b1a54;
+  color: #cfc4ff;
+}
+
+/* Estado vazio */
+html[data-theme="dark"] .ae-vazio,
+[data-theme="dark"] .ae-vazio,
+body.dark .ae-vazio {
+  background: #140d27;
+  color: #b8aecb;
+  border-color: #2c1d4d;
+}
+
+/* Avisos/falhas que tinham amarelo/vermelho muito claros */
+html[data-theme="dark"] .ae-aviso,
+[data-theme="dark"] .ae-aviso,
+body.dark .ae-aviso {
+  background: #332a16;
+  color: #f5d98a;
+  border-color: #5d4b24;
+}
+
+html[data-theme="dark"] .ae-falha,
+[data-theme="dark"] .ae-falha,
+body.dark .ae-falha {
+  background: #351822;
+  color: #ffabb8;
+  border-color: #673044;
+}
+
+/* Visualizações Mês / Semana / Lista */
+html[data-theme="dark"] .ae-visualizacoes,
+[data-theme="dark"] .ae-visualizacoes,
+body.dark .ae-visualizacoes {
+  background: #140d27;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-visualizacoes button,
+[data-theme="dark"] .ae-visualizacoes button,
+body.dark .ae-visualizacoes button {
+  color: #b8aecb;
+}
+
+html[data-theme="dark"] .ae-visualizacoes button.ae-vis-ativa,
+[data-theme="dark"] .ae-visualizacoes button.ae-vis-ativa,
+body.dark .ae-visualizacoes button.ae-vis-ativa {
+  background: #211447;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Semana */
+html[data-theme="dark"] .ae-semana-coluna,
+[data-theme="dark"] .ae-semana-coluna,
+body.dark .ae-semana-coluna {
+  background: #140d27;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-semana-chip,
+[data-theme="dark"] .ae-semana-chip,
+body.dark .ae-semana-chip {
+  background: #18102c;
+  color: #f8f7ff;
+}
+
+/* Modal de nova/editar marcação */
+html[data-theme="dark"] .ae-modal,
+[data-theme="dark"] .ae-modal,
+body.dark .ae-modal {
+  --panel: #18102c;
+  --panel-2: #140d27;
+  --text: #f8f7ff;
+  --muted: #b8aecb;
+  --line: #2c1d4d;
+
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-modal .ae-formulario input,
+html[data-theme="dark"] .ae-modal .ae-formulario select,
+html[data-theme="dark"] .ae-modal .ae-formulario textarea,
+[data-theme="dark"] .ae-modal .ae-formulario input,
+[data-theme="dark"] .ae-modal .ae-formulario select,
+[data-theme="dark"] .ae-modal .ae-formulario textarea,
+body.dark .ae-modal .ae-formulario input,
+body.dark .ae-modal .ae-formulario select,
+body.dark .ae-modal .ae-formulario textarea {
+  background: #140d27;
+  color: #f8f7ff;
+  border-color: #342258;
+}
+
+html[data-theme="dark"] .ae-modal .ae-formulario input::placeholder,
+html[data-theme="dark"] .ae-modal .ae-formulario textarea::placeholder,
+[data-theme="dark"] .ae-modal .ae-formulario input::placeholder,
+[data-theme="dark"] .ae-modal .ae-formulario textarea::placeholder,
+body.dark .ae-modal .ae-formulario input::placeholder,
+body.dark .ae-modal .ae-formulario textarea::placeholder {
+  color: #8d82a5;
+}
+
+html[data-theme="dark"] .ae-form-alerta,
+[data-theme="dark"] .ae-form-alerta,
+body.dark .ae-form-alerta {
+  background: #140d27;
+  color: #b8aecb;
+}
+
+html[data-theme="dark"] .ae-form-feedback,
+[data-theme="dark"] .ae-form-feedback,
+body.dark .ae-form-feedback {
+  background: #351822;
+  color: #ffabb8;
+}
+
+/* Seção institucional reutilizada em outras visualizações */
+html[data-theme="dark"] .ae-aluno-section,
+[data-theme="dark"] .ae-aluno-section,
+body.dark .ae-aluno-section {
+  background: #18102c;
+  color: #f8f7ff;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-aluno-evento,
+[data-theme="dark"] .ae-aluno-evento,
+body.dark .ae-aluno-evento {
+  background: #140d27;
+  border-color: #2c1d4d;
+}
+
+html[data-theme="dark"] .ae-aluno-data,
+[data-theme="dark"] .ae-aluno-data,
+body.dark .ae-aluno-data {
+  background: #2b1a54;
+  color: #cfc4ff;
+}
+
+html[data-theme="dark"] .ae-aluno-vazio,
+[data-theme="dark"] .ae-aluno-vazio,
+body.dark .ae-aluno-vazio {
+  background: #140d27;
+  color: #b8aecb;
+}
+
+html[data-theme="dark"] .ae-aluno-aviso,
+[data-theme="dark"] .ae-aluno-aviso,
+body.dark .ae-aluno-aviso {
+  background: #332a16;
+  color: #f5d98a;
+  border-color: #5d4b24;
+}
+
+
+/* =========================================================
+   REFORÇO — CARDS DA AGENDA DO ALUNO
+========================================================= */
+html[data-theme="dark"] .agenda-class-card {
+  filter: none !important;
+  color: #f8f7ff !important;
+}
+
+html[data-theme="dark"] .agenda-class-card--tone-1 {
+  background: #221844 !important;
+  border-color: #49347d !important;
+}
+html[data-theme="dark"] .agenda-class-card--tone-2 {
+  background: #302029 !important;
+  border-color: #654052 !important;
+}
+html[data-theme="dark"] .agenda-class-card--tone-3 {
+  background: #182a27 !important;
+  border-color: #315b50 !important;
+}
+html[data-theme="dark"] .agenda-class-card--tone-4 {
+  background: #2d2719 !important;
+  border-color: #625229 !important;
+}
+html[data-theme="dark"] .agenda-class-card--tone-5 {
+  background: #192b36 !important;
+  border-color: #2d5b70 !important;
+}
+
+html[data-theme="dark"] .agenda-class-card__top h3,
+html[data-theme="dark"] .agenda-class-card__top > strong,
+html[data-theme="dark"] .agenda-class-card__meta > span {
+  color: #f8f7ff !important;
+}

@@ -33,7 +33,7 @@
   background-color: #fff;
   color: #374151;
 
-  font-family: "DM Sans", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 700;
 
@@ -83,7 +83,7 @@
   border-radius: 12px;
   background: #fff;
   color: #111827;
-  font-family: inherit;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-weight: 700;
   outline: none;
   min-width: 135px;
@@ -214,7 +214,7 @@
   padding: 0 14px;
   border-radius: 999px;
   border: none;
-  font-family: inherit;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -349,7 +349,7 @@
   border: 1px solid #dbe0ea;
   border-radius: 16px;
   padding: 14px;
-  font-family: inherit;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   color: #111827;
   outline: none;
 }
@@ -371,7 +371,7 @@
   padding: 0 16px;
   border: none;
   border-radius: 12px;
-  font-family: inherit;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s;

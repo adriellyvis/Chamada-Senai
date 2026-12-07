@@ -1,4 +1,5 @@
 import { request } from "../../../core/api.js";
+import { montarCardEntrarNoCelular, configurarEntrarNoCelular } from "../../../core/qr-login-mobile.js";
 import { marcarMenuAtivo, getConteudoPrincipal } from "../../../core/spa.js";
 
 export async function abrirPerfilGestor(elemento = null) {
@@ -30,11 +31,13 @@ export async function abrirPerfilGestor(elemento = null) {
         ${montarResumoInstitucional(usuario)}
       </section>
 
+      ${montarCardEntrarNoCelular()}
       ${montarResponsabilidadesGestor()}
     </section>
   `;
 
   configurarAcoesPerfilGestor();
+  configurarEntrarNoCelular();
 }
 
 async function carregarDadosPerfilGestor(usuarioSessao) {

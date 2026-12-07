@@ -1,0 +1,9 @@
+PreZence - tipografia padronizada diretamente nos CSS
+
+Arquivos CSS encontrados: 48
+Arquivos CSS alterados: 30
+Fonte única: Segoe UI, com fallback Tahoma / Arial / Helvetica.
+Syne, Poppins e DM Sans foram removidas das declarações font-family.
+Números tabulares especiais foram removidos para RA, horários, notas e percentuais.
+Material Symbols / Material Icons foram preservados.
+Os scripts .bat/.py de tipografia foram removidos.

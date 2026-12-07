@@ -908,7 +908,7 @@ body.dark .usuario-protegido {
 .equipe-toolbar h3 {
   margin: 0;
   color: #16213d;
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 30px;
   line-height: 1.05;
 }
@@ -1003,7 +1003,7 @@ body.dark .usuario-protegido {
   display: block;
   margin-top: 10px;
   color: #101a33;
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 34px;
   line-height: 1;
 }
@@ -1145,7 +1145,7 @@ body.dark .usuario-protegido {
 
 .ficha-alunos-header span {
   color: #15203a;
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 17px;
   font-weight: 800;
   text-transform: uppercase;
@@ -1204,7 +1204,7 @@ body.dark .usuario-protegido {
   background: linear-gradient(145deg, #eef2ff, #e6ebff);
   border: 1px solid #dfe5ff;
   color: #5d5ce2;
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 12px;
   font-weight: 900;
 }
@@ -1389,7 +1389,7 @@ body.dark .usuario-protegido {
 
 .prontuario-vazio strong {
   color: #1e2943;
-  font-family: "Syne", sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
   font-size: 14px;
   text-transform: uppercase;
 }

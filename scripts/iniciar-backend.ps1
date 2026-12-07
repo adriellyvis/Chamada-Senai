@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $PSScriptRoot
-$Backend = Join-Path $Root "back-and-Eycount\LogicaEycount"
+$Backend = Join-Path $Root "back-and-Prezence\LogicaPrezence"
 
 if (-not $env:DB_URL) {
     $env:DB_URL = "jdbc:mysql://localhost:3306/prezence"
@@ -21,6 +21,10 @@ if (-not $env:JWT_SECRET) {
 
 if ($env:JWT_SECRET.Length -lt 32) {
     throw "JWT_SECRET deve possuir pelo menos 32 caracteres."
+}
+
+if ([string]::IsNullOrWhiteSpace($env:BIOMETRIA_SERVICE_KEY) -or $env:BIOMETRIA_SERVICE_KEY.Trim().Length -lt 32) {
+    throw "Defina BIOMETRIA_SERVICE_KEY com pelo menos 32 caracteres no backend e no serviço de biometria."
 }
 
 Set-Location $Backend

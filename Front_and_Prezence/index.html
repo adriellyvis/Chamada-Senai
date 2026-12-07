@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<!-- PREZENCE_QR_FIX_2_LIVESERVER_LAN: verifique esta marca em Exibir codigo-fonte -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PreZence</title>
@@ -9,6 +10,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-prezence-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-prezence-16.png">
 <link rel="stylesheet" href="style.css">
+  <script src="core/runtime-config.js"></script>
+  <link rel="stylesheet" href="core/typography-global.css">
 </head>
 <body>
 
@@ -34,25 +37,60 @@
     <a href="login/area-login-professor.html" class="btn">Sou professor</a>
     <a href="login/area-login-gestor.html" class="btn">Sou administrador</a>
 
-    <div class="mobile-access-divider" aria-hidden="true">
-        <span></span>
-        <em>ou</em>
-        <span></span>
-    </div>
-
-    <button type="button" class="mobile-access-trigger" id="mobileAccessTrigger">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3h7v2H5v5H3V3Zm11 0h7v7h-2V5h-5V3ZM3 14h2v5h5v2H3v-7Zm16 0h2v7h-7v-2h5v-5ZM7 7h3v3H7V7Zm7 0h3v3h-3V7Zm-7 7h3v3H7v-3Zm5-2h2v2h-2v-2Zm2 2h3v3h-3v-3Zm-2 3h2v2h-2v-2Z"/>
-        </svg>
-        <span>
-            <strong>Acessar pelo celular</strong>
-            <small>Abra o QR Code para entrar no Prezence</small>
+    <button type="button" class="qr-access-hub-trigger" id="qrAccessHubTrigger">
+        <span class="qr-access-hub-trigger-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 3h7v2H5v5H3V3Zm11 0h7v7h-2V5h-5V3ZM3 14h2v5h5v2H3v-7Zm16 0h2v7h-7v-2h5v-5ZM7 7h3v3H7V7Zm7 0h3v3h-3V7Zm-7 7h3v3H7v-3Zm5-2h2v2h-2v-2Zm2 2h3v3h-3v-3Zm-2 3h2v2h-2v-2Z"/>
+            </svg>
         </span>
-        <svg class="mobile-access-arrow" viewBox="0 0 24 24" aria-hidden="true">
+        <span class="qr-access-hub-trigger-copy">
+            <strong>Acesso por QR Code</strong>
+            <small>Entre neste computador ou abra o PreZence no celular</small>
+        </span>
+        <svg class="qr-access-hub-trigger-arrow" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6 1.4-1.4L17.8 12l-7.4 7.4L9 18Z"/>
         </svg>
     </button>
 </div>
+</div>
+
+<div class="qr-access-hub-modal" id="qrAccessHubModal" hidden>
+    <div class="qr-access-hub-backdrop" data-qr-hub-close></div>
+    <section class="qr-access-hub-dialog" role="dialog" aria-modal="true" aria-labelledby="qrAccessHubTitle">
+        <button class="qr-access-hub-close" type="button" data-qr-hub-close aria-label="Fechar">×</button>
+
+        <header class="qr-access-hub-header">
+            <span class="qr-access-hub-kicker">QR CODE</span>
+            <h2 id="qrAccessHubTitle">Como você quer acessar?</h2>
+            <p>Escolha uma das opções abaixo.</p>
+        </header>
+
+        <div class="qr-access-hub-options">
+            <button type="button" class="qr-access-hub-option qr-access-hub-option-primary qr-login-trigger" id="qrLoginTrigger">
+                <span class="qr-access-hub-option-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v11h16V5H4Zm3 2h4v4H7V7Zm1 1v2h2V8H8Zm5-1h4v4h-4V7Zm1 1v2h2V8h-2Z"/></svg>
+                </span>
+                <span class="qr-access-hub-option-copy">
+                    <strong>Entrar neste computador</strong>
+                    <small>Use o celular já conectado à sua conta para autorizar o login.</small>
+                </span>
+                <svg class="qr-access-hub-option-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6 1.4-1.4L17.8 12l-7.4 7.4L9 18Z"/></svg>
+            </button>
+
+            <button type="button" class="qr-access-hub-option mobile-access-trigger" id="mobileAccessTrigger">
+                <span class="qr-access-hub-option-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v14h10V4H7Zm4 15h2v1h-2v-1ZM9 7h2v2H9V7Zm4 0h2v2h-2V7Zm-4 4h2v2H9v-2Zm4 0h2v2h-2v-2Z"/></svg>
+                </span>
+                <span class="qr-access-hub-option-copy">
+                    <strong>Acessar pelo celular</strong>
+                    <small>Mostre o QR Code com o endereço do PreZence para abrir no celular.</small>
+                </span>
+                <svg class="qr-access-hub-option-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6 1.4-1.4L17.8 12l-7.4 7.4L9 18Z"/></svg>
+            </button>
+        </div>
+
+        <p class="qr-access-hub-note">As duas opções usam QR Code, mas têm funções diferentes.</p>
+    </section>
 </div>
 
 <div class="mobile-access-modal" id="mobileAccessModal" hidden>
@@ -80,12 +118,12 @@
                     <canvas id="mobileQrCanvas" width="232" height="232" aria-label="QR Code de acesso ao Prezence"></canvas>
                     <div class="mobile-qr-placeholder" id="mobileQrPlaceholder" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v2H5v5H3V3Zm11 0h7v7h-2V5h-5V3ZM3 14h2v5h5v2H3v-7Zm16 0h2v7h-7v-2h5v-5ZM7 7h3v3H7V7Zm7 0h3v3h-3V7Zm-7 7h3v3H7v-3Zm5-5h2v2h-2V9Zm3 3h2v2h-2v-2Zm-3 3h2v2h-2v-2Zm3 3h2v2h-2v-2Z"/></svg>
-                        <strong>Configure o endereço da rede</strong>
-                        <span>O endereço 127.0.0.1 funciona apenas neste computador.</span>
+                        <strong>Aguardando o endereço de rede</strong>
+                        <span>Inicie o PreZence pelo servidor de rede para detectar o endereço automaticamente.</span>
                     </div>
                 </div>
                 <div class="mobile-network-badges">
-                    <span><i class="status-dot"></i> Mesma rede Wi-Fi</span>
+                    <span><i class="status-dot"></i> Mesma rede local</span>
                     <span class="secure-badge" id="mobileSecureBadge"><i class="status-dot"></i> HTTPS recomendado</span>
                 </div>
             </div>
@@ -94,17 +132,15 @@
                 <div class="mobile-step">
                     <span class="mobile-step-number">1</span>
                     <div>
-                        <strong>Informe o endereço acessível pelo celular</strong>
-                        <p>Se estiver usando <b>127.0.0.1</b> ou <b>localhost</b>, troque pelo IP do notebook na rede.</p>
+                        <strong>Conecte o celular à mesma rede</strong>
+                        <p>O endereço do QR Code é detectado automaticamente quando o PreZence é iniciado pelo servidor de rede.</p>
                     </div>
                 </div>
 
-                <label class="mobile-url-label" for="mobileAccessUrl">Endereço mobile</label>
-                <div class="mobile-url-control">
-                    <input id="mobileAccessUrl" type="url" spellcheck="false" autocomplete="off" placeholder="https://192.168.0.15:5501/index.html">
-                    <button type="button" id="mobileQrUpdate">Atualizar QR</button>
-                </div>
+                <span class="mobile-url-label">Link usado no QR Code</span>
+                <p class="mobile-current-url" id="mobileCurrentUrl">Detectando endereço...</p>
                 <p class="mobile-url-status" id="mobileUrlStatus" aria-live="polite"></p>
+                <button type="button" class="mobile-detect-button" id="mobileDetectAgain">Detectar rede novamente</button>
 
                 <div class="mobile-step mobile-step-second">
                     <span class="mobile-step-number">2</span>
@@ -123,12 +159,39 @@
 
         <footer class="mobile-access-footer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h2v-6h-2v6Zm0-8h2V7h-2v2Zm1-7a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/></svg>
-            <span>O QR Code é gerado localmente no navegador e não envia o endereço para serviços externos.</span>
+            <span>O QR Code abre a página de login; ele não autentica automaticamente. Nenhuma senha ou token é incluído.</span>
         </footer>
     </section>
 </div>
 
+<div class="qr-login-modal" id="qrLoginModal" hidden>
+  <div class="qr-login-shade" data-qr-login-fechar></div>
+  <section class="qr-login-dialog" role="dialog" aria-modal="true" aria-labelledby="qrLoginTitulo">
+    <button class="qr-login-close" data-qr-login-fechar aria-label="Fechar" type="button">×</button>
+    <span class="qr-login-kicker">ENTRAR NO COMPUTADOR</span>
+    <h2 id="qrLoginTitulo">Entre com o celular</h2>
+    <p>No aplicativo PreZence no celular, abra Perfil → Entrar no PC e escaneie este QR. Confira os seis dígitos antes de autorizar.</p>
+    <canvas id="qrLoginCanvas" width="236" height="236" aria-label="QR Code de login no computador" hidden></canvas>
+    <p class="qr-login-confirm-title">Código de conferência</p>
+    <output id="qrLoginCodigo" class="qr-login-code">------</output>
+    <p id="qrLoginStatus" class="qr-login-status" aria-live="polite">Preparando QR Code...</p>
+    <div class="qr-login-addr">
+      <label for="qrLoginEndereco">Endereço de rede que o celular consegue abrir</label>
+      <input id="qrLoginEndereco" type="url" inputmode="url" placeholder="http://10.110.22.41:5500" spellcheck="false" autocomplete="off">
+      <small>Use o IP do Wi-Fi, não localhost. Altere se o celular não abrir o link.</small>
+    </div>
+    <div class="qr-login-actions">
+      <button id="qrLoginAtualizar" type="button">Atualizar QR</button>
+      <button id="qrLoginCancelar" type="button">Cancelar</button>
+    </div>
+    <p class="qr-login-security">O QR vence após 2 minutos, é de uso único e não contém sua senha nem o token da conta.</p>
+  </section>
+</div>
+
+<script src="core/network-config.js"></script>
 <script src="core/qrcode-local.js"></script>
 <script src="core/mobile-access.js"></script>
+<script src="core/qr-login-pc.js"></script>
+<script src="core/qr-access-hub.js"></script>
 </body>
 </html>

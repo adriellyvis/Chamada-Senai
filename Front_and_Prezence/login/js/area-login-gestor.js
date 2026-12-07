@@ -1,5 +1,5 @@
 const API_HOST = window.location.hostname || "localhost";
-const API_URL = `http://${API_HOST}:8080`;
+const API_URL = (window.PREZENCE_API_URL || `${window.location.protocol === "https:" ? "https:" : "http:"}//${API_HOST}:8080`).replace(/\/+$/, "");
 
 
 function salvarSessaoUsuario(usuario) {
@@ -111,7 +111,11 @@ async function realizarLogin(event) {
     salvarSessaoUsuario(usuario);
     atualizarEmailLembrado(email);
 
-    window.location.href = "../gestor/tela_inicial_gestor.html";
+    // Depois de autenticar, retorna para a aprovacao QR que iniciou este login.
+    const qrPendente = new URLSearchParams(window.location.search).get("qr");
+    window.location.href = qrPendente && /^[A-Za-z0-9_-]{32}$/.test(qrPendente)
+      ? `../qr/autorizar.html?id=${encodeURIComponent(qrPendente)}`
+      : "../gestor/tela_inicial_gestor.html";
   } catch (erro) {
     alert(erro?.message || "Não foi possível entrar no sistema.");
   } finally {
